@@ -1,5 +1,6 @@
 use crate::commands::settings;
 use crate::state::AppState;
+use crate::support;
 use crate::updates;
 use crate::windows::{show_command_palette, show_main, show_quickie, show_settings, show_spark};
 use tauri::image::Image;
@@ -45,6 +46,20 @@ pub fn setup_tray(app: &App, launch_at_login: bool) -> Result<(), Box<dyn std::e
         true,
         None::<&str>,
     )?;
+    let customer_hub = MenuItem::with_id(
+        app,
+        "customer_hub",
+        "Riff Customer Hub",
+        true,
+        None::<&str>,
+    )?;
+    let email_support = MenuItem::with_id(
+        app,
+        "email_support",
+        "Email Support…",
+        true,
+        None::<&str>,
+    )?;
     let quit = MenuItem::with_id(app, "quit", "Quit Riff", true, None::<&str>)?;
 
     let menu = Menu::with_items(
@@ -62,6 +77,8 @@ pub fn setup_tray(app: &App, launch_at_login: bool) -> Result<(), Box<dyn std::e
             &PredefinedMenuItem::separator(app)?,
             &version,
             &update,
+            &customer_hub,
+            &email_support,
             &PredefinedMenuItem::separator(app)?,
             &quit,
         ],
@@ -108,6 +125,10 @@ pub fn setup_tray(app: &App, launch_at_login: bool) -> Result<(), Box<dyn std::e
             "launch_at_login" => settings::toggle_launch_at_login(app),
             "settings" => show_settings(app),
             "check_updates" => updates::menu_clicked(app),
+            "customer_hub" => support::open(support::HUB_PAGE),
+            "email_support" => {
+                support::open(&support::email_url(&app.package_info().version.to_string()))
+            }
             _ => {}
         })
         .build(app)?;

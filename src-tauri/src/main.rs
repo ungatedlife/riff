@@ -4,6 +4,7 @@
 mod commands;
 mod shortcuts;
 mod state;
+mod support;
 mod tray;
 mod updates;
 mod veil;
