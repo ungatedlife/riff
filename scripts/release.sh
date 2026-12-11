@@ -86,7 +86,7 @@ build() {
     rm -rf "$WORK"
     mkdir -p "$WORK" "$OUT"
 
-    echo "→ Building Riff $VERSION… this takes a few minutes."
+    echo "→ Building Riff ${VERSION}… this takes a few minutes."
     npm run --silent tauri build -- --bundles app \
         --config '{"bundle":{"macOS":{"signingIdentity":"Developer ID Application"}}}' \
         > "$WORK/build.log" 2>&1 || { tail -25 "$WORK/build.log"; echo "Build failed. See $WORK/build.log"; exit 1; }
